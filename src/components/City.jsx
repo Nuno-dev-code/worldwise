@@ -1,5 +1,5 @@
 import styles from "./City.module.css";
-import { useParams, useSearchParams } from "react-router-dom";
+import { useParams} from "react-router-dom";
 import { useEffect } from "react";
 import { useCities } from "../contexts/CitiesContext";
 import Spinner from "./Spinner";
@@ -25,12 +25,8 @@ function City() {
 
    useEffect(function() {
     getCity(id)
-   }, [id]);
-
-  const [searchParams, setSearchParams] = useSearchParams();
-    
-        const lat= searchParams.get("lat");
-        const lng = searchParams.get("lng");
+   }, [id, getCity]);
+ 
 
 
   const { cityName, emoji, date, notes } = currentCity;

@@ -1,4 +1,4 @@
-import { createContext, useEffect, useContext, useReducer } from "react";
+import { createContext, useEffect, useContext, useReducer, useCallback } from "react";
 
 const BASE_URL= 'http://192.168.1.116:8000'
 
@@ -85,7 +85,9 @@ useEffect(function() {
 fetchCities();
 }, [])
 
-async function getCity(id) {
+const getCity = useCallback ( 
+  async function getCity(id) {
+    if (Number(id) === currentCity.id) return;
   
     try {
     dispatch({type:'loading',payload:true})
@@ -97,8 +99,8 @@ async function getCity(id) {
   } finally {
     dispatch({type:'loading',payload:false})
   }
-
-}
+},[currentCity.id]
+)
 async function createCity(newCity) {
   
     try {
